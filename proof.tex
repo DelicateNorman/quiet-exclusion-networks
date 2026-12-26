@@ -1,0 +1,327 @@
+\documentclass[11pt]{article}
+\usepackage{graphicx}
+\usepackage[T1]{fontenc}
+\usepackage[margin=1in,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,newtxtext,newtxmath}
+\renewcommand{\sfdefault}{cmss}
+\usepackage{xcolor,fancyhdr,microtype,booktabs}
+\definecolor{ink}{HTML}{16304A}\definecolor{green}{HTML}{00685E}
+\usepackage[colorlinks,urlcolor=green,linkcolor=green,citecolor=green,
+pdftitle={Quiet exclusion networks},pdfauthor={Xinglang Zhang and Zhiqing Cui}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\fontfamily{cmss}\selectfont\small\color{green}STATISTICAL MECHANICS \quad / \quad EXCLUSION TRANSPORT}
+\fancyhead[R]{\fontfamily{cmss}\selectfont\small\color{ink}Zhang and Cui \quad / \quad 26 December 2026}
+\fancyfoot[R]{\fontfamily{cmss}\selectfont\color{green}\thepage}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.52em}\raggedbottom
+\newcommand{\page}[1]{\clearpage{\LARGE\bfseries\color{ink}#1\par}\medskip}
+\newcommand{\subt}[1]{\par\medskip{\large\bfseries\color{green}#1\par}}
+\newcommand{\R}{\mathbb R}\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Eo}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\V}{\mathcal V}
+\newcommand{\J}{\mathcal J}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\begin{document}
+{\huge\bfseries\color{ink}Quiet exclusion networks\par}
+{\large\color{green}How many sites should lie close to an ideal reservoir?\par}
+Xinglang Zhang \quad Independent Researcher\hfill Zhiqing Cui \quad HKUST
+
+\subt{1 \quad Noise at full drive}
+Take $n\ge1$ sites carrying at most one particle each and two terminals held at occupations one and zero. On a finite connected undirected graph with no edge directly between terminals, each edge rings independently at its own positive rate. Internal rings exchange occupations. A terminal ring resets its neighboring site to the terminal occupation. A valid network has a positive stationary current between terminals. Let $Q_t$ count actual injections up to time $t$ in stationarity. Write
+\[
+ F=\lim_{t\to\infty}\frac{\Var Q_t}{\E Q_t},\qquad F_n=\inf F,\qquad
+ \mu_n=\frac1n\sum_{i=1}^n\delta_{x_i},
+\]
+where $x_i$ is the stationary mean occupation of site $i$. The infimum allows the entire graph and all rates to vary. We even allow parts attached to just one reservoir, provided the terminals are connected.
+
+The value $1/3$ is familiar in the large homogeneous chain \cite{D} and in diffusive geometries \cite{A}. We consider the finite cost of having only $n$ sites. Time rescaling cancels from $F$.
+
+\subt{Results for review}
+\begin{enumerate}
+\item Every network can be matched or improved in the infimum by one-dimensional chains with unequal rates. The comparison follows by resolving a long edge into two shorter ones through an existing vertex.
+\item $F_n=1/3+2C/n+o(1/n)$ with $.1517<C<.1520$. In particular the constant-rate chain, with coefficient $1/3$ in place of $2C$, is suboptimal.
+\item For every sequence with $n(F-F_n)\to0$, the measures $\mu_n$ converge weakly to the same probability $\mu$ on $[0,1]$. It is reflection symmetric with full support and $\mu([0,x])\asymp x^{3/2}$ as $x\downarrow0$.
+\end{enumerate}
+
+\textbf{Open question.} Does $\mu([0,x])/x^{3/2}$ tend to $\frac23\sqrt{E/C}$? Section 9 defines $E$ by an explicit ordinary differential equation and explains the prediction. The limits are ordered, first network size, then distance in mean occupation from the terminal.
+\page{2 \quad Exact finite formula}
+Write $c_{ij}$ for the rates, zero on missing edges. Include the terminal potentials $1,0$ among the $x_i$ when summing over edges. The stationary means solve the discrete harmonic equations at the sites,
+\[
+ \sum_j c_{ij}(x_i-x_j)=0.
+\]
+Uniqueness follows by the maximum principle. Stationarity exists by finiteness and is unique, since under common rings discrepancies are moved by exchanges and killed at terminals. Each labeled initial discrepancy performs a random walk killed almost surely. Scale time so the effective conductance, equal to the stationary injection rate $\sum_i c_{1_{\rm term},i}(1-x_i)$, is one.
+
+For any function $H$ on the potential values,
+\[
+ \sum_{i<j} c_{ij}(x_i-x_j)(H(x_i)-H(x_j))=H(1)-H(0). \tag{1}
+\]
+Let $\eta_i$ denote the occupations. Subtracting $\sum_{i\ {\rm site}}x_i(\eta_i(t)-\eta_i(0))$ from $Q_t$ gives a process with constant drift one by harmonicity, whose jump at an exchange $ij$ is $(x_i-x_j)(\eta_i-\eta_j)$ including terminal rings. Its compensated version is a martingale. The bounded endpoint term has no effect on variance per unit time by Cauchy--Schwarz. Therefore
+\[
+ F=\sum_{i<j} c_{ij}(x_i-x_j)^2
+ [x_i+x_j-2x_ix_j-2\Cov(\eta_i,\eta_j)].
+\]
+
+\subt{A two-particle variational problem}
+For symmetric real arrays $f_{ij}$ on distinct sites use zero values whenever either index is a terminal. Define
+\[
+ b_{ij}=c_{ij}(x_i-x_j)^2,\qquad
+ \D(f)=\sum_{i<j} c_{ij}\sum_{k\ne i,j}(f_{ik}-f_{jk})^2 .
+\]
+Thus $\D(f)=\langle f,L f\rangle$ with counting measure on unordered interior pairs. Here $-L$ generates two walkers with jumps onto each other suppressed and absorption on reaching a terminal. It is transient by connectivity. Stationarity of $\eta_i\eta_j$ applies the pair generator to the product moments, giving zero with the actual terminal values. Applying that generator to $x_ix_j$ instead gives $-b_{ij}$, since the two forbidden jumps in the independent generator would contribute $b_{ij}$. Hence $-\Cov=L^{-1}b$ on interior pairs.
+
+Now $u+v-2uv$ equals the interval average of $2x(1-x)$ between $u,v$ plus $2(u-v)^2/3$. Using (1) with the corresponding primitive gives
+\[
+ \frac{F-1/3}{2}=
+ \frac13\sum_{i<j} c_{ij}(x_i-x_j)^4+
+ \max_f\left[2\sum_{i<j} b_{ij} f_{ij}-\D(f)\right]. \tag{2}
+\]
+The maximum term is zero for one site.
+\page{3 \quad Subdivision can only reduce noise}
+Suppose first that all potentials are distinct. Consider a positive current $I$ from the higher end of an edge to the lower. Label its endpoints $X,Z$ in increasing potential order and suppose site $Y$ lies between. Write the gaps as $a=x_Y-x_X,\ b=x_Z-x_Y,\ H=a+b$. Replace the rate $I/H$ by rates $I/a,I/b$ through $Y$, adding to any rates already present. This preserves harmonicity and the unit total current.
+
+At every fixed test array subtract the new right-hand objective in (2) from the old, then divide by $I$. The fourth-power contribution is $abH$. Set
+\[
+ u=f_{XY}-f_{XZ},\qquad v=f_{YZ}-f_{XZ}.
+\]
+The linear change is $-2(au+bv)$. Each spectator $k$ outside the triple contributes a nonnegative difference of quadratic terms by the series inequality
+\[
+ (f_{Xk}-f_{Zk})^2/H\le(f_{Xk}-f_{Yk})^2/a+(f_{Yk}-f_{Zk})^2/b .
+\]
+The three remaining spectator terms give
+\[
+ \frac{u^2}{b}+\frac{v^2}{a}-\frac{(u-v)^2}{H}
+ =\frac{(au+bv)^2}{abH}.
+\]
+The total is at least $(abH-au-bv)^2/(abH)$. This proves the comparison even after maximization.
+
+\subt{Reduction to a mesh}
+Subdivide each original edge along the ordered list of potentials. We arrive at a chain
+\[
+ 0=x_0<x_1<\cdots<x_n<x_{n+1}=1,\qquad
+ h_i=x_i-x_{i-1},\qquad c_{i-1,i}=1/h_i,
+\]
+since the total current through every cut is one. For coincident potentials perturb towards a complete allowed network with distinct potentials, then renormalize the current. Such a network is obtained by adding tiny positive rates to a chain. The harmonic potentials vary rationally before normalization along this interpolation, hence coincidences are avoided for all sufficiently small positive perturbations. The current and (2) are continuous at the original connected graph by invertibility of the finite Dirichlet matrices. This proves the infimum claim. For sequences of networks one can make the perturbations $o(1/n)$ in $F$ and in every $x_i$.
+
+For a chain with equal gaps $h=1/(n+1)$ the optimizing array is $f_{ij}=x_i(1-x_j)/n$ for $i<j$. The pair generator vanishes on this array off adjacent pairs and $L f=h=b_{i,i+1}$ there by direct substitution. Summing (2) gives $F=1/3+1/[3(n+1)]$.
+\page{4 \quad A continuum design problem}
+Let $\F$ consist of smooth real symmetric kernels on the closed unit square which vanish on its perimeter. For probabilities $\nu$ on $[0,1]$ put
+\[
+ T(f)=\int_0^1 f(x,x)\dd x,\quad E_y(f)=\int_0^1|\partial_x f(x,y)|^2\dd x,\quad
+ C(\nu)=\sup_{f\in\F}\left[2T(f)-\int E_y(f)\dd\nu(y)\right].
+\]
+There is a minimizer by weak compactness and lower semicontinuity. In fact
+\[
+ C=\min_\nu C(\nu)=\sup_{f\in\F}\{2T(f)-\max_y E_y(f)\}
+ =\sup_{0\ne f\in\F}\frac{T(f)^2}{\max_y E_y(f)} . \tag{3}
+\]
+For the minimax identity, if a real number lies strictly below the left side, finitely many tests suffice by compactness to beat it for every probability, with the test chosen from that list. The compact convex set of payoff vectors as $\nu$ varies is disjoint from the closed lower orthant at that number. Strict separation gives a convex combination beating it uniformly, and concavity in $f$ lets us take that combination of tests. The last equality follows by scaling.
+
+The constant is positive by any test with nonzero trace and finite since
+$|f(y,y)|\le \sqrt{y(1-y)E_y(f)}$ by the one-dimensional Dirichlet inequality. Any minimizing measure charges every open interval, since otherwise arbitrary multiples of a smooth product supported inside the missing interval give infinite value.
+
+\subt{Passage from finite networks}
+For any sequence with $n(F-1/3)$ bounded we may use Section 3 for a lower bound and pass to a subsequence with empirical measures converging to $\nu$. The mesh satisfies $n\sum h_i^3=O(1)$ by (2), so $\max h_i\to0$. Test (2) with $f_{ij}=f(x_i,x_j)/n$ for $f\in\F$. The linear term after multiplication by $n$ tends to $2T(f)$ by ordinary Riemann sums. For the cost, one-dimensional Cauchy--Schwarz on each mesh interval gives
+\[
+ n\D((f_{ij}))\le n^{-1}\sum_{k=1}^n E_{x_k}(f).
+\]
+Hence $\liminf n(F-1/3)/2\ge C(\nu)\ge C$. The conclusion holds on any subsequence with a given weak limit, passing to a further subsequence realizing the lower limit as needed.
+\page{5 \quad Smooth designs and extremizing tests}
+Write $\mathcal H$ for the continuous symmetric zero-boundary kernels whose horizontal sections belong to $H^1_0(0,1)$ with uniformly bounded $E_y$. Their section derivatives vary weakly continuously in $L^2$ by uniform convergence of the sections and the energy bound. In particular $E_y$ is lower semicontinuous.
+
+Use the Dirichlet heat operator $P_s$ at time $s>0$ on $[0,1]$, and put $f_s=(P_s\otimes P_s)f$. Its nonnegative kernel has mass at most one by the maximum principle. Acting in the first variable contracts derivative norm by the sine expansion, so Jensen in the second gives
+\[
+ E_y(f_s)\le (P_s E_\bullet(f))(y).
+\]
+We have uniform convergence to $f$ for $f\in\mathcal H$ by odd periodic extension in both coordinates. This extends the two suprema in (3) to tests from $\mathcal H$, using $\sup_y$ in place of $\max_y$. The supremum is attained in $\mathcal H$ by some $f$ satisfying
+\[
+ T(f)=\sup_y E_y(f)=C.
+\]
+Indeed a sequence with maximum energy one is uniformly bounded and uniformly $1/2$-Hölder in each coordinate. Take a uniform limit along a maximizing subsequence with positive trace, use weak lower semicontinuity on every row, then rescale.
+
+\subt{Regularizing the design}
+The infimum of $C(\nu)$ over smooth strictly positive probability densities is also $C$. Let $\mu$ minimize (3), and form the measure $\eta=P_s\mu+\delta\dd y$ of mass at most $1+\delta$, with $\delta>0$. For smooth $g$,
+\[
+ |T(g)-T(g_s)|\le K s^{1/4}\bigg(\int E_y(g)\dd y\bigg)^{1/2}\qquad (0<s<1)
+\]
+with a universal $K$. In the orthonormal sine basis only the diagonal coefficients $g_{kk}$ contribute. Cauchy--Schwarz uses $\sum (k\pi)^2|g_{kk}|^2\le\int E_y(g)\dd y$ and
+$\sum (1-\exp[-2s(k\pi)^2])^2/(k\pi)^2=O(\sqrt s)$ by splitting at $s^{-1/2}$. These trace formulas follow first for finite sine series, then by $H^1_0$ convergence and the same diagonal trace bound from Section 4 integrated in $y$.
+
+By scaling the defining inequality at $\mu$ and using heat contraction,
+\[
+ |T(g)|\le(\sqrt C+K s^{1/4}/\sqrt\delta)
+ \left(\int E_y(g)\dd\eta(y)\right)^{1/2}.
+\]
+Normalize $\eta$ to a probability and take $\delta=s^{1/4}$ to get the claim.
+\page{6 \quad Recovery by a chain}
+Take a smooth strictly positive probability density $p$ and let $X$ be its quantile function, with derivative $w=X'$ bounded above and away from zero. Use the chain $x_i=X(i/(n+1))$. For any array $f_{ij}$ in (2) set
+\[
+ g_{ij}=n f_{i,j+1}\quad(0\le i\le j\le n),
+\]
+extend by symmetry and use zero boundary values. This compression places adjacent pairs on the diagonal. Let $G$ be the continuous piecewise affine interpolant on the $1/n$ grid, splitting each square along its bottom-left to top-right diagonal. Set
+\[
+ D_n=n\D(f),\qquad T_n=n\sum_{i=1}^n h_i f_{i-1,i}
+                 +n h_{n+1}f_{n,n+1}
+ =\sum_{i=0}^n h_{i+1}g_{ii}.
+\]
+Then the discrete energy is exactly
+\[
+ D_n=\frac1n \sum_{j=1}^{n-1}\sum_{i=1}^n
+ \frac{(g_{ij}-g_{i-1,j})^2}{h_{i+\mathbf1_{i>j}}}.
+\]
+For $i\le j$ the spectator is $j+1$. For $i>j$ the spectator is $j$ and the moving edge is shifted by one. This accounts for all allowed differences.
+
+Set $B(x,y)=G(X^{-1}(x),X^{-1}(y))$. Its weighted energy satisfies
+\[
+ \int E_y(B)p(y)\dd y
+ =\iint\frac{G_t(t,u)^2}{w(t)}\dd t\dd u\le(1+O(n^{-1}))D_n .
+\]
+Each horizontal difference occurs on two triangles of area $1/(2n^2)$ with derivative $n$ times that difference. On either triangle $n h_{i+\mathbf1_{i>j}}=w(t)+O(n^{-1})$. The smooth design inequality $|T(B)|^2\le C(p\dd y)\int E_y(B)p(y)\dd y$ extends by ordinary $H^1_0$ approximation, symmetrized, since the density is bounded.
+
+On the diagonal $G$ is linear between successive $g_{ii}$. Each interior $g_{ii}$ therefore has weight $w(i/n)/n+O(n^{-2})$ in $T(B)$, differing by $O(n^{-2})$ from its weight in $T_n$. By telescoping horizontally, $\sum_i |g_{ii}|^2\le K n D_n$. Consequently
+\[
+ |T_n|\le\left(\sqrt{C(p\dd y)}+O(n^{-1})\right)\sqrt{D_n}.
+\]
+Maximize $2T_n-D_n$ and use $n\sum h_i^3=O(1/n)$ in (2). Section 5 then gives the matching upper limit. Every weak limit of asymptotically minimizing designs must minimize (3).
+\page{7 \quad Uniqueness of the limiting distribution}
+Fix the maximizing $f$ of Section 5. For every minimizing probability $\mu$, the smooth $f_s$ have payoffs at $\mu$ tending to $C$, since $T(f_s)\to C$ and $E_y(f_s)\le C$. Their first derivatives in $x$ are Cauchy in $L^2(\dd x\dd\mu)$ by applying the upper bound $C$ to midpoints and using the parallelogram identity. The limit is $f_x$ by uniform convergence and integration by parts in $x$. Hence
+\[
+ E_y(f)=C\quad\mu\text{-a.e.},\qquad
+ \int\!\!\int f_x(x,y) g_x(x,y)\dd x\dd\mu(y)=T(g). \tag{4}
+\]
+For the identity use the upper bound on $f_s+t g$ for both signs of $t$ and take limits. It holds for every smooth test and for limits with uniform kernel convergence and strong derivative convergence in the indicated space. No endpoint atom is possible since the corresponding sections vanish.
+
+\subt{Positivity of the kernel}
+Use an orthonormal basis $e_i$ of $L^2(\mu)$ satisfying
+\[
+ \int e_i' u'\dd x=\lambda_i\int e_i u\dd\mu,\qquad u\in H^1_0(0,1),\qquad\lambda_i>0.
+\]
+Indeed the inclusion from $H^1_0$ with derivative norm to $L^2(\mu)$ is compact by equicontinuity and has dense range since there are no endpoint atoms. Apply the compact spectral theorem to this inclusion times its adjoint, and take the resulting continuous representatives. Testing (4) with symmetrized products of $e_i,e_j$ by one-dimensional $H^1_0$ approximation gives
+\[
+ \iint e_i(x) f(x,y)e_j(y)\dd\mu(x)\dd\mu(y)
+ =\frac{2}{\lambda_i+\lambda_j}\int e_i e_j\dd x .
+\]
+This matrix is positive semidefinite by the exponential integral of $1/(\lambda_i+\lambda_j)$. Thus $f$ is a positive semidefinite kernel by continuity and full support, approximating point masses by normalized restrictions of $\mu$.
+
+\subt{Two minimizers coincide}
+Write $\sigma$ for their difference. Subtract (4) for $g(x,y)=k_z(x)k_z(y)$ where $k_z(x)=\min(x,z)-xz$. Since $\int k_z' u'=u(z)$, we obtain $\int k_z(y) f(z,y)\dd\sigma(y)=0$ for every $z$. Integrate again against $\sigma$ in $z$. Represent $f(z,y)=\langle V(z),V(y)\rangle$ by the Hilbert completion of the formal Gram vectors. This map is continuous. The resulting zero is the sum over an orthonormal basis of nonnegative Dirichlet Green energies for the scalar components of $V\sigma$. Each energy vanishes only for the zero measure on the interior by the reproducing identity. Thus $V\sigma=0$. Where $V(y)=0$ the whole section vanishes, a null set for both measures by (4). Hence $\sigma=0$. Reflection invariance now gives symmetry.
+\page{8 \quad The endpoint exponent}
+Set $d(x)=f(x,x)$, $e(x)=\int f_x(x,y)^2\dd\mu(y)$ and $I(x)=\int f(x,y)^2\dd\mu(y)$. We first prove the identity
+\[
+ e(x)+2d(x)=3C\quad\text{for Lebesgue-a.e. }x. \tag{5}
+\]
+Take $U(x)=x+t\psi(x)$ for smooth compactly supported $\psi$ in the interior and small signed $t$. Test the bound at $\mu$ with $f_s(U^{-1}x,U^{-1}y)$. The trace is $\int f_s(x,x)U'(x)\dd x$, and the energy is
+\[
+ \iint \frac{|\partial_x f_s(x,U^{-1}y)|^2}{U'(x)}\dd x\dd\mu(y).
+\]
+Its term with denominator replaced by one is at most $C$. Expand $1/U'=1-t\psi'+O(t^2)$ and take $s\downarrow0$ fast enough that $|T(f_s)-C|=o(|t|)$. For $\mu$-almost every $y$ the derivatives of the shifted sections converge strongly in $L^2(\dd x)$ to $f_x(\cdot,y)$, since their weak limit is fixed by uniform convergence and the limiting norm saturates the common bound $\sqrt C$ by (4). Dominated convergence and both signs of $t$ give $\int(2d+e)\psi'=0$. Its integral normalization proves (5).
+
+\subt{Local mass bounds}
+Using $g=(u(x)+u(y))f$ with smooth $u$ in (4), justified by replacing $f$ by $f_s$ in the test, gives
+\[
+ \tfrac12 I''=(e-2d)\dd x+C\mu
+\]
+on the open interval in distributions. Indeed the left derivative term in the variational identity is $\int u'I'/2$. Since $0\le d(x)\le\sqrt{Cx}$ and $I(x)\le x\int_0^x e(s)\dd s\le 3Cx^2$, the affine terms at zero vanish upon integrating twice. Substitute (5) and compare with the same upper bound to get
+\[
+ C\int_0^x(x-s)\dd\mu(s)
+ \le\int_0^x(3x-4s)d(s)\dd s\le 2\sqrt C\,x^{5/2}.
+\]
+This bounds $\mu([0,x/2])$ by a constant times $x^{3/2}$, with no need to assume absolute continuity.
+
+Conversely take the height-one triangular hat $u$ on $[0,x]$ centered at $x/2$ and zero elsewhere. With $g=u\otimes u$ in (4),
+\[
+ x/3=\int u^2\dd s\le \mu([0,x])\,\sqrt C\,\|u'\|_2
+ =2\sqrt{C/x}\,\mu([0,x]).
+\]
+These inequalities give the claimed endpoint exponent.
+\page{9 \quad A prediction from a homogeneous profile}
+Let $A$ be the solution on $[0,1]$ of
+\[
+ (1+t^{5/2})A''+t^{3/2}A'-\tfrac14\sqrt t\, A=0,\qquad
+ A(0)=0,\quad 2A'(1)-A(1)/2=1.
+\]
+The initial value problem with derivative one at zero gives a positive increasing function $B$ for $t>0$. Indeed
+\[
+ \big((1+t^{5/2})^{2/5}B'\big)'=
+ \tfrac14\sqrt t\,(1+t^{5/2})^{-3/5}B.
+\]
+Thus $B'(t)\ge2^{-2/5}$ and $B(1)\le2^{2/5} B'(1)$ by monotonicity of the weighted derivative. Positive rescaling gives the unique $A$. Set
+\[
+ E=\int_0^1\left[A'(t)^2+\frac{(A(t)/2-tA'(t))^2}{t}\right]\dd t .
+\]
+The integrand is bounded at zero. Numerically $E\simeq .715403$.
+
+\subt{Why this number?}
+Here is the formal prediction only. For a smooth positive density $p$ in the interior, the weak equation (4) reads
+\[
+ -p(y)f_{xx}-p(x)f_{yy}=2\delta(x-y).
+\]
+Consider the idealized half-line model with $p(x)=c\sqrt x$. A symmetric homogeneous solution of degree $1/2$ with zero boundary values is
+\[
+ f_{\rm hom}(x,y)=\frac{\sqrt{\max(x,y)}}{c}
+ A\left(\frac{\min(x,y)}{\max(x,y)}\right).
+\]
+Substitution away from $x=y$ gives the differential equation. The jump from the two sides gives the terminal condition on $A$. Its horizontal derivative has squared integral $E/c^2$ on the half-line, splitting the integral at $x=y$. Matching the saturated energy $C$ suggests $c=\sqrt{E/C}$.
+
+\textbf{Question.} Prove or disprove
+\[
+ \lim_{x\downarrow0}\frac{\mu([0,x])}{x^{3/2}}=\frac23\sqrt{E/C}.
+\]
+This formulation uses only the limiting measure and does not assume it has a density. Section 8 controls the order of the mass. It does not prove convergence of the rescaled measure to a homogeneous profile or rule out loss of derivative energy far from the endpoint in rescaled coordinates.
+\page{10 \quad Integer certificates for the noise scale}
+Both arrays in \texttt{trial.json} use units of $10^{-10}$. Interpret them as nodal data on square grids with the same triangular subdivision as in Section 6.
+
+\subt{Lower bound}
+The symmetric trial $P$ on $N=192$ intervals per axis vanishes on the perimeter. Its interpolant belongs to $\mathcal H$. At level $y=(j+t)/N$, $0\le t\le1$, its horizontal energy is the linear interpolation of the row energies $N\sum_i(P_{i+1,j}-P_{ij})^2$ at $j$ and $j+1$, since the two triangles in each square contribute fractions $1-t,t$ of the width. Its diagonal integral is $\sum_i P_{ii}/N$. The last expression in (3) therefore gives a rational lower bound.
+
+\subt{Upper bound}
+Let $S$ be the antisymmetric stream function interpolated on $m=191$ intervals per axis. Write
+\[
+ p(x,y)=\mathbf1_{x<y}-y+S_y(x,y).
+\]
+For every smooth symmetric zero-boundary $g$,
+\[
+ T(g)=\iint p\,g_x\dd x\dd y,\qquad
+ C\le\left(\int_0^1\sqrt{\int_0^1 p(x,y)^2\dd x}\dd y\right)^2 .
+\]
+Indeed the step function integrates to the trace. By symmetry $\iint S_y g_x=\frac12\iint(S_y g_x-S_x g_y)=0$ by integration by parts, since the tangential derivative of $g$ vanishes on every boundary edge. The bound follows from Cauchy--Schwarz and (3).
+
+For $y=(j+t)/m$, set
+\[
+ u_{ij}=\mathbf1_{i<j}+m(S_{i+1,j+1}-S_{i+1,j}),\quad
+ v_{ij}=\mathbf1_{i\le j}+m(S_{i,j+1}-S_{ij}).
+\]
+The horizontal integral of $p^2$ is
+\[
+ H_j(t)=\frac1m\sum_{i=0}^{m-1}
+ \left[(1-t)(u_{ij}-y)^2+t(v_{ij}-y)^2\right].
+\]
+Indeed the part left of the cell diagonal has width fraction $t$, uses the left vertical slope and has $x<y$ if $i\le j$. The right part uses the right slope and has $x<y$ if $i<j$. Simpson's rule integrates this polynomial exactly. By Jensen the upper bound is at most $(m^{-1}\sum_j\sqrt{\int_0^1 H_j(t)\dd t})^2$.
+
+The verifier rounds each square root upwards to within $10^{-10}$ by integer square roots. The resulting bounds imply $.1517<C<.1520$. The construction of the trial matrices is numerical. Their optimality is immaterial to these inequalities.
+\page{11 \quad Numerical checks and scope}
+\begin{center}\includegraphics[width=.98\linewidth]{mesh.png}\end{center}
+For illustration, discretize the source on the diagonal by equally spaced points with weight $1/N$. For a trial probability vector of interior grid masses let $D$ be the diagonal matrix of masses and $L$ the one-dimensional Dirichlet stiffness matrix with diagonal $2N$ and off-diagonal $-N$. Stationarity of the corresponding finite quadratic objective on symmetric arrays gives
+\[
+ L P D+D P L=2I/N .
+\]
+The code iterates between solving this equation and reweighting the masses by the square roots of the individual section energies. Panel A displays the nodal masses times $N$. Panel B divides by $\sqrt x$ near the empty terminal. The prediction uses $C\simeq .15188$ for illustration. The fitted profile is sensitive to the first few grid points.
+
+\subt{Independent tests}
+The code \texttt{direct.py} compares the two-particle computation with derivatives of the dominant eigenvalue of the full tilted generator for 84 small random networks and one example with ties. It also checks subdivision and the constant-rate chain. A separate check integrates the initial-value problem in Section 9 and compares the energy with quadrature using
+\[
+ B(t)=t\,{}_2F_1(1/5,3/5\,;\,7/5\,;\,-t^{5/2}).
+\]
+This formula follows by series substitution at zero and continuation along the negative argument. These floating-point comparisons test the setup. They do not certify convergence of an endpoint rescaling.
+
+The finite-chain cumulant analysis in \cite{D} and the fixed-geometry and hydrodynamic results of \cite{A} provide background for the noise observable. The design question here permits arbitrary relative rates varying with size and asks for the distribution of stationary occupations achieving the smallest leading correction.
+
+\begin{thebibliography}{2}
+\bibitem{D} B. Derrida, B. Dou\c{c}ot and P.-E. Roche, \href{https://arxiv.org/abs/cond-mat/0310453v1}{Current fluctuations in the one dimensional symmetric exclusion process with open boundaries}, Section 3.
+\bibitem{A} E. Akkermans, T. Bodineau, B. Derrida and O. Shpielberg,
+\href{https://arxiv.org/abs/1306.3145v1}{Universal current fluctuations in the symmetric exclusion process and other diffusive systems}, finite-graph discussion and conclusion.
+\end{thebibliography}
+\end{document}
